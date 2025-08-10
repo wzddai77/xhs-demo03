@@ -1,7 +1,15 @@
 {% extends "base.html" %}
 {% block title %}小红书 · 我的{% endblock %}
 {% block content %}
-<h1>你好，{{ display_name }}</h1>
+<h1>你好，{{ display_name }}
+
+ {% if uid %}
+    <small style="font-size:12px;font-weight:normal">
+      （<a href="{{ url_for('main.user_posts', user_id=uid) }}">查看我的公开主页</a>）
+    </small>
+  {% endif %}
+</h1>
+
 <div class="sub">这是一个演示用个人页。你已成功登录。</div>
 <ul>
   <li>用户名：<b>{{ username }}</b></li>
